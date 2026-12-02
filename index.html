@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111315">
+  <meta name="description" content="Manutenção, reparos e recuperação de guinchos de caminhão. Atendimento especializado, segurança e agilidade. Solicite seu orçamento pelo WhatsApp.">
+  <title>Guincho Forte | Manutenção e reparo de guinchos de caminhão</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://wa.me">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #111315;
+      --ink-soft: #191c1f;
+      --panel: #202428;
+      --metal: #b7bec2;
+      --muted: #9aa2a7;
+      --yellow: #f5bd23;
+      --yellow-light: #ffd35a;
+      --white: #f5f5f2;
+      --line: rgba(255,255,255,.12);
+      --content: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--white);
+      font: 16px/1.6 "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--yellow);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 28px; height: 2px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.12; }
+    .section { padding: 100px 0; }
+    .section-heading { max-width: 680px; margin-bottom: 42px; }
+    .section-heading h2 { margin: 15px 0; font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -.045em; }
+    .section-heading p { max-width: 600px; margin-bottom: 0; color: var(--muted); }
+    .button {
+      display: inline-flex;
+      min-height: 54px;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 0 23px;
+      border: 1px solid var(--yellow);
+      border-radius: 4px;
+      background: var(--yellow);
+      color: #141414;
+      font-size: .9rem;
+      font-weight: 800;
+      transition: background .2s ease, color .2s ease, transform .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--yellow-light); border-color: var(--yellow-light); }
+    .button--outline { background: transparent; color: var(--white); }
+    .button--outline:hover { background: var(--yellow); color: var(--ink); }
+    .button svg, .icon { width: 19px; height: 19px; flex: 0 0 auto; }
+
+    .topbar { background: #0c0e0f; border-bottom: 1px solid var(--line); color: #c4c9cb; font-size: .78rem; }
+    .topbar-inner { display: flex; min-height: 38px; align-items: center; justify-content: space-between; gap: 18px; }
+    .topbar-note, .topbar-contact { display: flex; align-items: center; gap: 9px; }
+    .topbar-contact { color: var(--yellow); font-weight: 700; }
+    .topbar svg { width: 15px; height: 15px; }
+    .header { position: sticky; z-index: 20; top: 0; background: rgba(17,19,21,.94); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
+    .nav { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      background: var(--yellow);
+      color: var(--ink);
+      clip-path: polygon(0 0,100% 0,100% 75%,75% 100%,0 100%);
+    }
+    .brand-mark svg { width: 27px; height: 27px; }
+    .brand-name { display: grid; line-height: 1; }
+    .brand-name strong { font-size: 1.08rem; letter-spacing: .09em; }
+    .brand-name span { margin-top: 6px; color: var(--muted); font-size: .59rem; font-weight: 700; letter-spacing: .17em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(17px, 2.8vw, 34px); }
+    .nav-links > a:not(.button) { color: #c5c9ca; font-size: .85rem; font-weight: 650; transition: color .2s ease; }
+    .nav-links > a:not(.button):hover { color: var(--yellow); }
+    .nav-links .button { min-height: 44px; padding-inline: 17px; font-size: .82rem; }
+    .menu-toggle { display: none; width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--white); cursor: pointer; }
+    .menu-toggle svg { width: 23px; height: 23px; }
+
+    .hero { position: relative; display: flex; min-height: min(760px, calc(100svh - 114px)); align-items: center; overflow: hidden; background: #111315; }
+    .hero::before { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg,rgba(10,12,13,.96) 0%,rgba(10,12,13,.84) 43%,rgba(10,12,13,.2) 100%),linear-gradient(0deg,rgba(10,12,13,.48),transparent 40%); content: ""; }
+    .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
+    .hero-inner { position: relative; z-index: 2; padding-block: 92px 110px; }
+    .hero-copy { max-width: 700px; }
+    .hero h1 { max-width: 730px; margin: 19px 0 20px; font-size: clamp(2.8rem, 7vw, 5.55rem); font-weight: 850; letter-spacing: -.06em; }
+    .hero h1 span { color: var(--yellow); }
+    .hero-copy > p { max-width: 570px; margin-bottom: 30px; color: #d3d6d6; font-size: clamp(1rem, 1.7vw, 1.17rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .hero-trust { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 42px; color: #e2e4e3; font-size: .82rem; font-weight: 650; }
+    .hero-trust span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-trust svg { width: 18px; height: 18px; color: var(--yellow); }
+    .hero-scroll { position: absolute; z-index: 2; right: max(24px, calc((100vw - var(--content))/2)); bottom: 30px; color: #c6c9c8; font-size: .7rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; writing-mode: vertical-rl; }
+    .hero-scroll::after { display: inline-block; width: 1px; height: 38px; margin-top: 12px; background: var(--yellow); content: ""; }
+
+    .intro { background: var(--ink-soft); }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1.02fr; align-items: center; gap: clamp(42px, 7vw, 90px); }
+    .intro-photo { position: relative; min-height: 465px; }
+    .intro-photo img { width: 100%; height: 465px; object-fit: cover; border-radius: 3px; }
+    .photo-stamp { position: absolute; right: -18px; bottom: 24px; max-width: 190px; padding: 20px 22px; background: var(--yellow); color: var(--ink); box-shadow: 0 12px 35px #0005; }
+    .photo-stamp strong { display: block; font-size: 1.35rem; line-height: 1.1; }
+    .photo-stamp span { display: block; margin-top: 8px; font-size: .72rem; font-weight: 700; line-height: 1.4; }
+    .intro-copy h2 { margin: 15px 0 20px; font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.05em; }
+    .intro-copy p { color: var(--muted); }
+    .check-list { display: grid; gap: 13px; margin: 25px 0 30px; padding: 0; list-style: none; }
+    .check-list li { display: flex; align-items: flex-start; gap: 10px; color: #e3e5e3; font-size: .9rem; }
+    .check-list svg { width: 19px; height: 19px; flex: 0 0 auto; color: var(--yellow); }
+
+    .services { background: var(--ink); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .service-card { min-height: 248px; padding: 29px; border: 1px solid var(--line); background: linear-gradient(145deg,#1d2124,#151719); transition: transform .25s ease,border-color .25s ease; }
+    .service-card:hover { transform: translateY(-5px); border-color: rgba(245,189,35,.6); }
+    .service-icon { display: grid; width: 49px; height: 49px; margin-bottom: 25px; place-items: center; border: 1px solid rgba(245,189,35,.42); color: var(--yellow); }
+    .service-icon svg { width: 25px; height: 25px; }
+    .service-card h3 { margin-bottom: 11px; font-size: 1.15rem; }
+    .service-card p { margin-bottom: 0; color: var(--muted); font-size: .88rem; }
+
+    .benefits { position: relative; overflow: hidden; background: #1b1f22; }
+    .benefits::after { position: absolute; right: -100px; bottom: -240px; width: 520px; height: 520px; border: 1px solid #ffffff0b; border-radius: 50%; box-shadow: 0 0 0 60px #ffffff05,0 0 0 120px #ffffff03; content: ""; pointer-events: none; }
+    .benefits-grid { position: relative; z-index: 1; display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 70px; }
+    .benefits-copy h2 { margin: 15px 0 20px; font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.05em; }
+    .benefits-copy p { margin-bottom: 28px; color: var(--muted); }
+    .benefit-items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .benefit { min-height: 152px; padding: 22px; border: 1px solid var(--line); background: #11131580; }
+    .benefit svg { width: 25px; height: 25px; margin-bottom: 13px; color: var(--yellow); }
+    .benefit h3 { margin-bottom: 7px; font-size: 1rem; }
+    .benefit p { margin: 0; color: var(--muted); font-size: .8rem; }
+
+    .gallery { background: var(--ink-soft); }
+    .gallery-grid { display: grid; grid-template-columns: 1.15fr .85fr .85fr; grid-template-rows: 230px 230px; gap: 13px; }
+    .gallery-item { position: relative; overflow: hidden; background: #262a2c; }
+    .gallery-item:first-child { grid-row: span 2; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item::after { position: absolute; inset: 35% 0 0; background: linear-gradient(transparent,rgba(0,0,0,.8)); content: ""; }
+    .gallery-caption { position: absolute; z-index: 1; right: 18px; bottom: 17px; left: 18px; font-size: .93rem; font-weight: 750; }
+    .gallery-caption span { display: block; margin-top: 3px; color: #d4d7d5; font-size: .74rem; font-weight: 500; }
+    .gallery-note { margin: 20px 0 0; color: var(--muted); font-size: .78rem; }
+
+    .cta-band { padding: 69px 0; background: var(--yellow); color: var(--ink); }
+    .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .cta-inner h2 { max-width: 690px; margin: 0 0 10px; font-size: clamp(1.8rem, 3.5vw, 2.8rem); letter-spacing: -.05em; }
+    .cta-inner p { margin: 0; color: #37311e; }
+    .cta-band .button { flex: 0 0 auto; border-color: var(--ink); background: var(--ink); color: var(--white); }
+    .cta-band .button:hover { border-color: #303438; background: #303438; }
+
+    .contact { background: var(--ink); }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(42px, 8vw, 100px); }
+    .contact-copy h2 { margin: 15px 0 18px; font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: -.05em; }
+    .contact-copy > p { color: var(--muted); }
+    .contact-details { display: grid; gap: 17px; margin-top: 30px; }
+    .contact-detail { display: flex; align-items: center; gap: 13px; }
+    .contact-detail > span:first-child { display: grid; width: 43px; height: 43px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); color: var(--yellow); }
+    .contact-detail svg { width: 20px; height: 20px; }
+    .contact-detail small { display: block; color: var(--muted); font-size: .75rem; }
+    .contact-detail strong { display: block; font-size: .95rem; }
+    .quote-form { padding: clamp(22px,4vw,36px); border: 1px solid var(--line); background: #191c1f; }
+    .quote-form h3 { margin-bottom: 5px; font-size: 1.35rem; }
+    .quote-form > p { margin-bottom: 22px; color: var(--muted); font-size: .85rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .field { display: grid; gap: 7px; }
+    .field--full { grid-column: 1 / -1; }
+    .field label { color: #d8dcda; font-size: .78rem; font-weight: 700; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 11px 12px; border: 1px solid #ffffff24; border-radius: 2px; outline: none; background: #111315; color: var(--white); }
+    .field textarea { min-height: 98px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--yellow); box-shadow: 0 0 0 2px #f5bd2325; }
+    .field select:invalid { color: #969d9f; }
+    .quote-form .button { width: 100%; margin-top: 17px; }
+    .form-privacy { margin: 12px 0 0; color: var(--muted); font-size: .72rem; text-align: center; }
+
+    .footer { padding: 27px 0; border-top: 1px solid var(--line); background: #0c0e0f; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--muted); font-size: .75rem; }
+    .footer-inner p { margin: 0; }
+    .footer-links { display: flex; gap: 19px; }
+    .footer-links a:hover { color: var(--yellow); }
+    .whatsapp-float { position: fixed; z-index: 30; right: 23px; bottom: 23px; display: grid; width: 61px; height: 61px; place-items: center; border: 2px solid #fff9; border-radius: 50%; background: #20c86b; color: white; box-shadow: 0 8px 26px #0008; transition: transform .2s ease,box-shadow .2s ease; }
+    .whatsapp-float:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 12px 32px #0009; }
+    .whatsapp-float svg { width: 31px; height: 31px; }
+    .reveal { animation: rise-in .7s both; }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+    @media (max-width: 900px) {
+      .nav-links { gap: 16px; }
+      .nav-links > a:not(.button) { font-size: .78rem; }
+      .nav-links .button { padding-inline: 12px; }
+      .intro-grid, .benefits-grid, .contact-grid { gap: 42px; }
+      .service-card { padding: 23px; }
+      .gallery-grid { grid-template-rows: 190px 190px; }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(var(--content), calc(100% - 36px)); }
+      .topbar-inner { justify-content: center; }
+      .topbar-note { display: none; }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 19px; border-bottom: 1px solid var(--line); background: #111315; }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links > a:not(.button) { padding: 12px 4px; border-bottom: 1px solid var(--line); font-size: .92rem; }
+      .nav-links .button { margin-top: 14px; }
+      .hero { min-height: 680px; min-height: min(740px, calc(100svh - 106px)); }
+      .hero::before { background: linear-gradient(90deg,rgba(10,12,13,.9),rgba(10,12,13,.53)),linear-gradient(0deg,rgba(10,12,13,.62),transparent 60%); }
+      .hero-image { object-position: 61% center; }
+      .hero-inner { padding-block: 78px 95px; }
+      .hero h1 { font-size: clamp(2.65rem, 11vw, 4.1rem); }
+      .hero-scroll { display: none; }
+      .section { padding: 76px 0; }
+      .intro-grid, .benefits-grid, .contact-grid { grid-template-columns: 1fr; }
+      .intro-photo { min-height: 340px; margin-right: 12px; }
+      .intro-photo img { height: 340px; }
+      .photo-stamp { right: -12px; bottom: 16px; padding: 16px; }
+      .benefits-grid { gap: 37px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .service-card { min-height: 230px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 260px 185px 185px; }
+      .gallery-item:first-child { grid-column: 1 / -1; grid-row: auto; }
+      .cta-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .container { width: calc(100% - 32px); }
+      .topbar { font-size: .72rem; }
+      .hero { min-height: 690px; }
+      .hero h1 { font-size: 2.75rem; }
+      .hero-actions { align-items: stretch; flex-direction: column; max-width: 330px; }
+      .hero-trust { gap: 12px 18px; margin-top: 29px; font-size: .75rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; padding: 23px; }
+      .service-icon { margin-bottom: 18px; }
+      .benefit-items { gap: 9px; }
+      .benefit { min-height: 147px; padding: 16px; }
+      .gallery-grid { grid-template-rows: 225px 155px 155px; gap: 9px; }
+      .gallery-caption { right: 12px; bottom: 12px; left: 12px; font-size: .82rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field--full { grid-column: auto; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .whatsapp-float { right: 16px; bottom: 16px; width: 57px; height: 57px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.2"/></svg>Especialistas em guinchos de caminhão</span>
+      <a class="topbar-contact" href="https://wa.me/5511945573377?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20reparo%20ou%20manuten%C3%A7%C3%A3o%20de%20guincho%20de%20caminh%C3%A3o." target="_blank" rel="noopener noreferrer" aria-label="Fale pelo WhatsApp no número 11 94557-3377">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.9 7L4 20l1.4-4A8 8 0 1 1 20 11.6Z"/><path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .6.5l.7 1.6c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4 0 .7.6 1 1.5 1.8 2.5 2.3.3.1.5.1.7-.1l.7-.8c.2-.2.4-.2.7-.1l1.5.7c.3.2.5.3.5.5 0 .3-.2 1.2-.8 1.7-.5.5-1.3.7-2 .6-1.1-.2-2.5-.8-3.9-2-1.5-1.3-2.5-2.9-2.8-4-.3-1.1 0-1.8.4-2.4Z"/></svg>
+        (11) 94557-3377
+      </a>
+    </div>
+  </div>
+
+  <header class="header">
+    <nav class="container nav" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Guincho Forte - início">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 23h18l4-7h-8l-3-5H9l-5 8v4Z"/><path d="M9 23a3 3 0 1 0 6 0m7 0a3 3 0 1 0 6 0M15 11v9m0 0h8"/></svg></span>
+        <span class="brand-name"><strong>GUINCHO FORTE</strong><span>OFICINA ESPECIALIZADA</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#oficina">A oficina</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#estrutura">Estrutura</a>
+        <a href="#contato">Contato</a>
+        <a class="button" href="#orcamento">Solicitar orçamento <span aria-hidden="true">→</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <img class="hero-image" src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=2000&q=85" alt="Caminhão pesado em uma estrada" fetchpriority="high">
+      <div class="container hero-inner">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Especialistas em guinchos de caminhão</span>
+          <h1>Seu guincho precisa de reparo? <span>Nós temos a solução!</span></h1>
+          <p>Manutenção confiável para seu caminhão voltar ao trabalho com força total. Diagnóstico preciso, serviço técnico e compromisso com a sua segurança.</p>
+          <div class="hero-actions">
+            <a class="button" href="#orcamento">
+              Pedir orçamento agora
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="button button--outline" href="#servicos">Conheça os serviços</a>
+          </div>
+          <div class="hero-trust" aria-label="Diferenciais">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Equipe especializada</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Qualidade e segurança</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Atendimento ágil</span>
+          </div>
+        </div>
+      </div>
+      <a class="hero-scroll" href="#oficina">Role para conhecer</a>
+    </section>
+
+    <section class="section intro" id="oficina">
+      <div class="container intro-grid">
+        <div class="intro-photo">
+          <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1100&q=85" alt="Profissional trabalhando com ferramentas em uma oficina" loading="lazy">
+          <div class="photo-stamp"><strong>Seu trabalho não pode parar.</strong><span>A gente cuida do equipamento para você seguir em frente.</span></div>
+        </div>
+        <div class="intro-copy">
+          <span class="eyebrow">Confiança em cada reparo</span>
+          <h2>Cuidado técnico para quem move o Brasil.</h2>
+          <p>O guincho é essencial para a produtividade e a segurança da sua operação. Na Guincho Forte, cada serviço começa com atenção aos detalhes e um diagnóstico responsável.</p>
+          <p>Atendemos caminhoneiros, frotas e empresas de transporte com manutenção preventiva, reparos e recuperação de componentes de guinchos de caminhão.</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Avaliação clara do problema e orientação técnica</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Manutenção preventiva para reduzir paradas inesperadas</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Compromisso com segurança e qualidade do serviço</li>
+          </ul>
+          <a class="button" href="#contato">Converse com um especialista <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="servicos">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Soluções completas</span>
+          <h2>Serviço especializado do diagnóstico à revisão.</h2>
+          <p>Manutenção bem feita ajuda a preservar seu equipamento, evitar imprevistos e manter sua operação rodando com mais confiança.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-6.5 6.5L3 18l3 3 5.2-5.2a5 5 0 0 0 6.5-6.5L14 13l-3-3 3.7-3.7Z"/></svg></span>
+            <h3>Reparos de guinchos</h3>
+            <p>Correção de falhas e reparos para recuperar o funcionamento e a confiabilidade do equipamento.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <h3>Manutenção preventiva</h3>
+            <p>Revisões periódicas para identificar desgastes e ajudar a evitar paradas inesperadas na estrada.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4m-5-8v6m-3-3h6"/></svg></span>
+            <h3>Diagnóstico mecânico</h3>
+            <p>Análise técnica para localizar a origem do problema e indicar o reparo adequado ao seu caso.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>Manutenção corretiva</h3>
+            <p>Intervenções direcionadas para resolver falhas e devolver o equipamento às condições de uso.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16l2-8h6l2 8M9 8l2-4h2l2 4m-5 4h4"/></svg></span>
+            <h3>Recuperação de componentes</h3>
+            <p>Avaliação e recuperação de componentes, buscando desempenho e vida útil para o seu equipamento.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3m-2.6-6.4-2.1 2.1m-8.6 8.6-2.1 2.1m0-12.8 2.1 2.1m8.6 8.6 2.1 2.1"/><circle cx="12" cy="12" r="5"/></svg></span>
+            <h3>Revisão e assistência</h3>
+            <p>Revisão técnica e orientação para manter o guincho em boas condições de operação.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section benefits" id="diferenciais">
+      <div class="container benefits-grid">
+        <div class="benefits-copy">
+          <span class="eyebrow">Por que escolher a Guincho Forte</span>
+          <h2>Seu equipamento merece atenção de quem entende.</h2>
+          <p>Mais do que consertar, trabalhamos para que você tenha clareza sobre o serviço e segurança para voltar à estrada.</p>
+          <a class="button" href="#orcamento">Solicite uma avaliação <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="benefit-items">
+          <article class="benefit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
+            <h3>Qualidade técnica</h3><p>Serviço cuidadoso e atenção aos detalhes do seu guincho.</p>
+          </article>
+          <article class="benefit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <h3>Segurança em primeiro lugar</h3><p>Uma abordagem responsável para proteger sua operação.</p>
+          </article>
+          <article class="benefit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"/></svg>
+            <h3>Agilidade no atendimento</h3><p>Atendimento próximo para entender sua necessidade sem demora.</p>
+          </article>
+          <article class="benefit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm10 10v-2a4 4 0 0 0-3-3.9m-1-11.9a4 4 0 0 1 0 7.8"/></svg>
+            <h3>Atendimento especializado</h3><p>Foco em guinchos de caminhão e nas demandas de quem trabalha na estrada.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery" id="estrutura">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Nosso universo de trabalho</span>
+          <h2>Equipamentos pesados pedem serviço à altura.</h2>
+          <p>Uma rotina que combina conhecimento mecânico, ferramentas adequadas e respeito ao trabalho de cada cliente.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1100&q=80" alt="Técnico trabalhando em equipamento mecânico" loading="lazy">
+            <figcaption class="gallery-caption">Reparo com atenção aos detalhes<span>Diagnóstico e manutenção especializada</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=750&q=80" alt="Ferramentas e equipamentos de oficina" loading="lazy">
+            <figcaption class="gallery-caption">Ferramentas de trabalho<span>Preparados para cuidar do seu equipamento</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=750&q=80" alt="Máquinas pesadas em ambiente de trabalho" loading="lazy">
+            <figcaption class="gallery-caption">Força e desempenho<span>Manutenção para veículos pesados</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=750&q=80" alt="Caminhão de transporte rodoviário" loading="lazy">
+            <figcaption class="gallery-caption">De volta à estrada<span>Seu trabalho merece equipamento confiável</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=750&q=80" alt="Inspeção técnica de máquina" loading="lazy">
+            <figcaption class="gallery-caption">Inspeção cuidadosa<span>O serviço certo começa com uma boa avaliação</span></figcaption>
+          </figure>
+        </div>
+        <p class="gallery-note">Imagens ilustrativas. Consulte a equipe para conhecer nossa estrutura e disponibilidade de atendimento.</p>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div>
+          <h2>Não deixe um problema no guincho parar sua operação.</h2>
+          <p>Fale com nossa equipe e conte o que aconteceu. Vamos orientar você sobre os próximos passos.</p>
+        </div>
+        <a class="button" href="#orcamento">Quero solicitar um orçamento <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="section contact" id="contato">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <span class="eyebrow">Vamos conversar</span>
+          <h2>Seu próximo passo começa por aqui.</h2>
+          <p>Entre em contato para solicitar uma avaliação, tirar dúvidas ou conversar sobre manutenção para sua frota.</p>
+          <div class="contact-details">
+            <a class="contact-detail" href="https://wa.me/5511945573377?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20reparo%20ou%20manuten%C3%A7%C3%A3o%20de%20guincho%20de%20caminh%C3%A3o." target="_blank" rel="noopener noreferrer">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.9 7L4 20l1.4-4A8 8 0 1 1 20 11.6Z"/><path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .6.5l.7 1.6c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4 0 .7.6 1 1.5 1.8 2.5 2.3.3.1.5.1.7-.1l.7-.8c.2-.2.4-.2.7-.1l1.5.7c.3.2.5.3.5.5 0 .3-.2 1.2-.8 1.7-.5.5-1.3.7-2 .6-1.1-.2-2.5-.8-3.9-2-1.5-1.3-2.5-2.9-2.8-4-.3-1.1 0-1.8.4-2.4Z"/></svg></span>
+              <span><small>WhatsApp</small><strong>+55 11 94557-3377</strong></span>
+            </a>
+            <div class="contact-detail">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <span><small>Atendimento</small><strong>Fale com nossa equipe</strong></span>
+            </div>
+          </div>
+        </div>
+        <form class="quote-form" id="orcamento">
+          <h3>Solicite seu orçamento</h3>
+          <p>Preencha os dados e continue pelo WhatsApp. É rápido e sem compromisso.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="nome">Seu nome</label>
+              <input id="nome" name="nome" autocomplete="name" placeholder="Como podemos chamar você?" required>
+            </div>
+            <div class="field">
+              <label for="telefone">Seu telefone</label>
+              <input id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 99999-9999" required>
+            </div>
+            <div class="field field--full">
+              <label for="servico">O que seu guincho precisa?</label>
+              <select id="servico" name="servico" required>
+                <option value="" disabled selected>Selecione o tipo de serviço</option>
+                <option>Reparo de guincho</option>
+                <option>Manutenção preventiva</option>
+                <option>Manutenção corretiva</option>
+                <option>Diagnóstico mecânico</option>
+                <option>Recuperação de componentes</option>
+                <option>Revisão ou assistência técnica</option>
+                <option>Outro serviço</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="mensagem">Conte um pouco sobre o problema</label>
+              <textarea id="mensagem" name="mensagem" placeholder="Modelo do caminhão, sintoma ou dúvida (opcional)"></textarea>
+            </div>
+          </div>
+          <button class="button" type="submit">Continuar pelo WhatsApp <span aria-hidden="true">→</span></button>
+          <p class="form-privacy">Seus dados serão usados apenas para iniciar seu atendimento.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Guincho Forte. Especialistas em guinchos de caminhão.</p>
+      <div class="footer-links"><a href="#inicio">Voltar ao início ↑</a><a href="#contato">Fale conosco</a></div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5511945573377?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20reparo%20ou%20manuten%C3%A7%C3%A3o%20de%20guincho%20de%20caminh%C3%A3o." target="_blank" rel="noopener noreferrer" aria-label="Solicitar orçamento pelo WhatsApp no número +55 11 94557-3377">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.83 11.83 0 0 0 12.1 0C5.55 0 .22 5.33.22 11.9c0 2.1.55 4.15 1.6 5.96L.12 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.5-8.42ZM12.1 21.78h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.87 9.87 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9a9.83 9.83 0 0 1 7.01 2.91 9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.23-.65.08-.3-.15-1.27-.47-2.41-1.5-.9-.8-1.5-1.78-1.68-2.08-.18-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.08-.79.38-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.08-.13-.27-.2-.57-.35Z"/></svg>
+  </a>
+
+  <script>
+    (function () {
+      var whatsappNumber = "5511945573377";
+      var defaultMessage = "Olá! Gostaria de solicitar um orçamento para reparo ou manutenção de guincho de caminhão.";
+      var menuButton = document.querySelector(".menu-toggle");
+      var navLinks = document.querySelector(".nav-links");
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      menuButton.addEventListener("click", function () {
+        var isOpen = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "Abrir menu" : "Fechar menu");
+        navLinks.classList.toggle("is-open", !isOpen);
+      });
+
+      navLinks.addEventListener("click", function (event) {
+        if (event.target.closest("a")) {
+          navLinks.classList.remove("is-open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Abrir menu");
+        }
+      });
+
+      document.getElementById("orcamento").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var form = event.currentTarget;
+        if (!form.reportValidity()) return;
+
+        var data = new FormData(form);
+        var message = [
+          defaultMessage,
+          "",
+          "Nome: " + data.get("nome"),
+          "Telefone: " + data.get("telefone"),
+          "Serviço: " + data.get("servico"),
+          "Detalhes: " + (data.get("mensagem") || "Não informado")
+        ].join("\n");
+        window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+      });
+    }());
+  </script>
+</body>
+</html>
